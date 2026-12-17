@@ -20,6 +20,7 @@
   --a1:#f4eddc; --a2:#eee2c6; --a3:#e6d4ae; --a35:#ddc699; --a4:#d1b682;
 }
 *{box-sizing:border-box;margin:0;padding:0}
+[hidden]{display:none!important}
 .hero-grid>*,.book>*,.contact>*,.steps>*{min-width:0}
 html{scroll-behavior:smooth}
 body{font-family:var(--sans);color:var(--text);background:var(--cream);line-height:1.6;-webkit-font-smoothing:antialiased;overflow-x:hidden}
@@ -44,6 +45,8 @@ section{padding:110px 0;position:relative}
 .btn-line{background:transparent;color:var(--ink);border:1.5px solid var(--ink)}
 .btn-line:hover{background:var(--ink);color:#fff}
 .btn-ghost{background:rgba(255,255,255,.06);color:#fff;border:1.5px solid rgba(255,255,255,.3)}
+.btn-wa{background:#22c55e;color:#06290f}
+.btn-wa:hover{background:#16a34a;color:#fff}
 
 .progress{position:fixed;top:0;left:0;right:0;height:3px;z-index:100;background:var(--coral);transform-origin:0 50%;transform:scaleX(0)}
 
@@ -138,8 +141,10 @@ nav .btn{padding:.7rem 1.2rem;font-size:.92rem}
 /* ===== Sobre la clínica ===== */
 .about{display:grid;grid-template-columns:1fr 1fr;gap:4rem;align-items:center}
 @media(max-width:900px){.about{grid-template-columns:1fr;gap:2.5rem}}
-.about-visual{aspect-ratio:5/4;border-radius:28px;background:linear-gradient(160deg,var(--ink-2),var(--navy));position:relative;overflow:hidden;display:grid;place-items:center}
-.about-visual svg{width:58%;opacity:.95}
+.about-visual{aspect-ratio:7/5;border-radius:28px;background:var(--enamel-2);position:relative;overflow:hidden;margin:0;box-shadow:var(--shadow)}
+.about-visual img{width:100%;height:100%;object-fit:cover;display:block}
+.about-visual::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,transparent 55%,rgba(13,26,48,.35));pointer-events:none}
+.about-visual .badge{z-index:1}
 .about-visual .badge{position:absolute;left:1.4rem;bottom:1.4rem;background:var(--cream);border-radius:16px;padding:.9rem 1.1rem;font-size:.88rem;color:var(--muted);box-shadow:var(--shadow)}
 .about-visual .badge b{display:block;color:var(--ink);font-size:1rem}
 .checks{list-style:none;margin-top:1.8rem;display:grid;gap:.9rem}
@@ -415,14 +420,11 @@ footer a{color:#fff;text-decoration:none}
 
 <section id="clinica">
   <div class="wrap about">
-    <div class="about-visual reveal" aria-hidden="true">
-      <svg viewBox="0 0 200 220" fill="none">
-        <path d="M60 20c-28 0-44 22-44 50 0 34 16 52 22 92 4 30 11 52 26 52 17 0 19-44 34-44h4c15 0 17 44 34 44 15 0 22-22 26-52 6-40 22-58 22-92 0-28-16-50-44-50-22 0-30 10-40 10s-18-10-40-10Z" fill="#f6f1e7"/>
-        <path d="M60 20c-28 0-44 22-44 50 0 34 16 52 22 92 4 30 11 52 26 52 17 0 19-44 34-44h4c15 0 17 44 34 44 15 0 22-22 26-52 6-40 22-58 22-92 0-28-16-50-44-50-22 0-30 10-40 10s-18-10-40-10Z" stroke="#e8735a" stroke-width="3" stroke-dasharray="6 8" transform="translate(10 -10)" opacity=".7"/>
-        <path d="M48 56c4-12 14-18 24-18" stroke="#fff" stroke-width="6" stroke-linecap="round" opacity=".9"/>
-      </svg>
-      <div class="badge"><b>Calle Cuenca, 2</b>Rivas-Vaciamadrid</div>
-    </div>
+    <figure class="about-visual reveal">
+      <!-- Foto real de la recepción (ficha de la clínica en el directorio municipal Todo en Rivas). Sustituir por fotos en alta resolución cuando la clínica las facilite. -->
+      <img src="img/recepcion.png" width="630" height="450" loading="lazy" alt="Recepción y sala de espera de Clínica Dental A3 en Rivas-Vaciamadrid">
+      <figcaption class="badge"><b>Calle Cuenca, 2</b>Rivas-Vaciamadrid</figcaption>
+    </figure>
     <div>
       <span class="eyebrow">La clínica</span>
       <h2>Una clínica de barrio, <em>con todo el cuidado</em>.</h2>
@@ -494,6 +496,7 @@ footer a{color:#fff;text-decoration:none}
           <h3>¡Solicitud preparada!</h3>
           <p id="doneTxt">Se ha abierto tu correo con el mensaje listo. Envíalo y te llamaremos para confirmar la cita.</p>
           <a class="btn btn-primary" id="reopenBtn" href="#" target="_blank" rel="noopener">Abrir de nuevo</a>
+          <a class="btn btn-line" id="mailAlt" href="#" hidden>Enviar por email</a>
           <button type="button" class="btn btn-line" id="newBtn">Pedir otra cita</button>
         </div>
       </aside>
@@ -537,6 +540,7 @@ footer a{color:#fff;text-decoration:none}
         <div class="crow">
           <a class="btn btn-ink js-maps" href="#" target="_blank" rel="noopener">Cómo llegar</a>
           <a class="btn btn-line js-tel-ico" href="#">Llamar</a>
+          <a class="btn btn-wa js-wa" href="#" target="_blank" rel="noopener">WhatsApp</a>
         </div>
       </div>
     </div>
@@ -576,7 +580,7 @@ const CONFIG = {
   nombre: "Clínica Dental A3",
   telefono: "633 320 230",
   email: "clinicadentala3@gmail.com",
-  whatsapp: "",            // Solo dígitos con prefijo, p. ej. "34633320230", si ese móvil tiene WhatsApp. Vacío: la reserva se envía por email.
+  whatsapp: "34633320230", // Móvil de la clínica, con prefijo y solo dígitos. Vacío "": la reserva se envía por email.
   direccion: "Calle Cuenca 2, Rivas-Vaciamadrid",
   coords: "40.3673056,-3.546728",
   // 0=domingo ... 6=sábado. Tramos [apertura, cierre] "HH:MM"
@@ -615,6 +619,9 @@ const telHref = t => "tel:+34" + t.replace(/\D/g,"");
   const q = encodeURIComponent(CONFIG.nombre + ", " + CONFIG.direccion);
   document.querySelectorAll(".js-maps").forEach(a => a.href = "https://www.google.com/maps/search/?api=1&query=" + q);
   $("map").src = "https://www.google.com/maps?q=" + encodeURIComponent(CONFIG.coords) + "&z=17&output=embed";
+  document.querySelectorAll(".js-wa").forEach(a => {
+    if (CONFIG.whatsapp) a.href = "https://wa.me/" + CONFIG.whatsapp; else a.remove();
+  });
   $("year").textContent = new Date().getFullYear();
 })();
 
@@ -753,13 +760,17 @@ $("sendBtn").onclick = () => {
   if (!f.name) miss.push("tu nombre"); if (f.phone.replace(/\D/g,"").length<9) miss.push("un teléfono válido");
   if (!$("fConsent").checked) miss.push("aceptar la política de privacidad");
   if (miss.length){ $("err").textContent = "Falta: " + miss.join(", ") + "."; return; }
+  const mail = `mailto:${CONFIG.email}?subject=${encodeURIComponent("Solicitud de cita: " + state.type)}&body=${encodeURIComponent(buildMsg())}`;
   let url;
   if (CONFIG.whatsapp){
     url = `https://wa.me/${CONFIG.whatsapp}?text=${encodeURIComponent(buildMsg())}`;
-    window.open(url, "_blank", "noopener");
-    $("doneTxt").textContent = "Se ha abierto WhatsApp con tu mensaje listo. Envíalo y te confirmaremos la cita.";
+    const w = window.open(url, "_blank");
+    if (w) w.opener = null; else location.href = url;   // si el navegador bloquea la pestaña nueva, abre en la misma
+    $("doneTxt").textContent = "Se ha abierto WhatsApp con tu mensaje listo. Pulsa enviar y te confirmaremos la cita.";
+    $("reopenBtn").textContent = "Abrir WhatsApp de nuevo";
+    $("mailAlt").href = mail; $("mailAlt").hidden = false;
   } else {
-    url = `mailto:${CONFIG.email}?subject=${encodeURIComponent("Solicitud de cita: " + state.type)}&body=${encodeURIComponent(buildMsg())}`;
+    url = mail;
     location.href = url;
   }
   $("reopenBtn").href = url; $("bkForm").hidden = true; $("bkDone").hidden = false;
