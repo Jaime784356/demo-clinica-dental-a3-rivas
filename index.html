@@ -141,10 +141,24 @@ nav .btn{padding:.7rem 1.2rem;font-size:.92rem}
 /* ===== Sobre la clínica ===== */
 .about{display:grid;grid-template-columns:1fr 1fr;gap:4rem;align-items:center}
 @media(max-width:900px){.about{grid-template-columns:1fr;gap:2.5rem}}
-.about-visual{aspect-ratio:7/5;border-radius:28px;background:var(--enamel-2);position:relative;overflow:hidden;margin:0;box-shadow:var(--shadow)}
-.about-visual img{width:100%;height:100%;object-fit:cover;display:block}
-.about-visual::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,transparent 55%,rgba(13,26,48,.35));pointer-events:none}
-.about-visual .badge{z-index:1}
+.gallery{display:grid;grid-template-columns:1fr 1fr;gap:.8rem}
+.gallery button{all:unset;cursor:zoom-in;position:relative;display:block;border-radius:20px;overflow:hidden;background:var(--enamel-2);aspect-ratio:4/3}
+.gallery button:first-child{grid-column:1/-1;aspect-ratio:16/9;border-radius:28px;box-shadow:var(--shadow)}
+.gallery button:focus-visible{outline:3px solid var(--coral);outline-offset:3px}
+.gallery img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .5s}
+.gallery button:hover img{transform:scale(1.04)}
+.gallery .cap{position:absolute;left:.7rem;bottom:.7rem;background:rgba(251,248,242,.94);color:var(--ink);border-radius:10px;padding:.3rem .65rem;font-size:.8rem;font-weight:700}
+.gallery .badge{position:absolute;left:1.2rem;bottom:1.2rem;background:var(--cream);border-radius:16px;padding:.8rem 1rem;font-size:.86rem;color:var(--muted);box-shadow:var(--shadow)}
+.gallery .badge b{display:block;color:var(--ink);font-size:1rem}
+.lb{border:0;padding:0;background:transparent;max-width:min(1100px,94vw);margin:auto}
+.lb::backdrop{background:rgba(13,26,48,.88)}
+.lb img{display:block;width:100%;max-height:82vh;object-fit:contain;border-radius:16px}
+.lb p{color:#fff;text-align:center;margin-top:.7rem;font-weight:600}
+.lb button{position:fixed;top:1rem;right:1rem;width:44px;height:44px;border-radius:50%;border:0;background:#fff;color:var(--ink);font-size:1.4rem;cursor:pointer}
+.entrance{display:flex;gap:1rem;align-items:center;margin-bottom:1.2rem;padding:.8rem;background:var(--cream);border-radius:16px}
+.entrance img{width:84px;height:112px;object-fit:cover;border-radius:10px;flex:none}
+.entrance b{display:block;color:var(--ink)}
+.entrance span{font-size:.9rem;color:var(--muted)}
 .about-visual .badge{position:absolute;left:1.4rem;bottom:1.4rem;background:var(--cream);border-radius:16px;padding:.9rem 1.1rem;font-size:.88rem;color:var(--muted);box-shadow:var(--shadow)}
 .about-visual .badge b{display:block;color:var(--ink);font-size:1rem}
 .checks{list-style:none;margin-top:1.8rem;display:grid;gap:.9rem}
@@ -420,11 +434,21 @@ footer a{color:#fff;text-decoration:none}
 
 <section id="clinica">
   <div class="wrap about">
-    <figure class="about-visual reveal">
-      <!-- Foto real de la recepción (ficha de la clínica en el directorio municipal Todo en Rivas). Sustituir por fotos en alta resolución cuando la clínica las facilite. -->
-      <img src="img/recepcion.png" width="630" height="450" loading="lazy" alt="Recepción y sala de espera de Clínica Dental A3 en Rivas-Vaciamadrid">
-      <figcaption class="badge"><b>Calle Cuenca, 2</b>Rivas-Vaciamadrid</figcaption>
-    </figure>
+    <!-- Fotos reales de la clínica (ficha de Google Maps). Sustituir por fotos en alta resolución cuando la clínica las facilite. -->
+    <div class="gallery reveal" id="gallery">
+      <button type="button" aria-label="Ampliar foto: recepción y sala de espera">
+        <img src="img/recepcion.jpg" width="1190" height="730" loading="lazy" alt="Recepción y sala de espera de Clínica Dental A3">
+        <span class="badge"><b>Calle Cuenca, 2</b>Rivas-Vaciamadrid</span>
+      </button>
+      <button type="button" aria-label="Ampliar foto: gabinete">
+        <img src="img/gabinete-1.jpg" width="1180" height="728" loading="lazy" alt="Gabinete dental con sillón y lámpara">
+        <span class="cap">Gabinete</span>
+      </button>
+      <button type="button" aria-label="Ampliar foto: zona de trabajo del gabinete">
+        <img src="img/gabinete-2.jpg" width="1182" height="730" loading="lazy" alt="Zona de trabajo del gabinete con mobiliario dental">
+        <span class="cap">Zona de trabajo</span>
+      </button>
+    </div>
     <div>
       <span class="eyebrow">La clínica</span>
       <h2>Una clínica de barrio, <em>con todo el cuidado</em>.</h2>
@@ -536,6 +560,10 @@ footer a{color:#fff;text-decoration:none}
           <div><span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2Z"/></svg></span><p><small>Teléfono</small><a class="js-tel" href="#"></a></p></div>
           <div><span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg></span><p><small>Email</small><a class="js-mail" href="#"></a></p></div>
         </div>
+        <div class="entrance">
+          <img src="img/fachada.jpg" width="224" height="298" loading="lazy" alt="Entrada de Clínica Dental A3: puerta de cristal bajo el rótulo de la clínica">
+          <p><b>Busca este portal</b><span>Puerta de cristal bajo el rótulo «Clínica Dental», en el número 2 de la calle Cuenca.</span></p>
+        </div>
         <div class="map"><iframe id="map" title="Mapa de la clínica" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe></div>
         <div class="crow">
           <a class="btn btn-ink js-maps" href="#" target="_blank" rel="noopener">Cómo llegar</a>
@@ -568,6 +596,12 @@ footer a{color:#fff;text-decoration:none}
     <span><a class="js-tel" href="#"></a> · <a class="js-mail" href="#"></a></span>
   </div>
 </footer>
+
+<dialog class="lb" id="lb" aria-label="Foto ampliada">
+  <button type="button" id="lbClose" aria-label="Cerrar">×</button>
+  <img id="lbImg" src="" alt="">
+  <p id="lbCap"></p>
+</dialog>
 
 <div class="mobile-cta" id="mobileCta">
   <a href="#" class="btn btn-line js-tel-ico">Llamar</a>
@@ -663,6 +697,18 @@ function renderHours(){
   if (top) top.innerHTML = "<i></i>" + detail.replace(/<\/?b>/g,"");
 }
 renderHours(); setInterval(renderHours, 60000);
+
+// ===== Galería con ampliación =====
+(function(){
+  const lb = $("lb");
+  $("gallery").querySelectorAll("button").forEach(b => b.addEventListener("click", () => {
+    const img = b.querySelector("img");
+    $("lbImg").src = img.src; $("lbImg").alt = img.alt; $("lbCap").textContent = img.alt;
+    lb.showModal();
+  }));
+  $("lbClose").onclick = () => lb.close();
+  lb.addEventListener("click", e => { if (e.target === lb) lb.close(); });
+})();
 
 // ===== Filtro de tratamientos =====
 $("filters").addEventListener("click", e => {
